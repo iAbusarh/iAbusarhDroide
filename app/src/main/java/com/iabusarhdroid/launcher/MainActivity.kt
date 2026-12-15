@@ -16,7 +16,6 @@ import kotlin.concurrent.thread
 
 class MainActivity : Activity() {
 
-    // KernelSU manager package
     private val managerPackage = "me.weishu.kernelsu"
 
     private val bg = Color.rgb(8, 13, 24)
@@ -75,78 +74,38 @@ class MainActivity : Activity() {
         heading.addView(text("iAbusarhDroid", 23f, Color.WHITE, true))
         heading.addView(text("ROOT CONTROL CENTER", 11f, blue, true))
 
-        header.addView(
-            heading,
-            LinearLayout.LayoutParams(0, -2, 1f)
-        )
-
+        header.addView(heading, LinearLayout.LayoutParams(0, -2, 1f))
         content.addView(header)
         gap(18)
 
-        // Root status
-
         val rootCard = card()
 
-        rootCard.addView(
-            text("حالة صلاحيات الروت", 16f, Color.WHITE, true)
-        )
+        rootCard.addView(text("حالة صلاحيات الروت", 16f, Color.WHITE, true))
 
-        rootValue = text("جارٍ الفحص…", 25f, green, true)
+        rootValue = text("جارٍ الفحص...", 25f, green, true)
         rootCard.addView(rootValue)
 
         rootCard.addView(
-            text(
-                "يتم التحقق عبر su دون تغيير إعدادات النظام",
-                11f,
-                muted
-            )
+            text("يتم التحقق عبر su دون تغيير إعدادات النظام", 11f, muted)
         )
 
         content.addView(rootCard)
         gap(12)
-
-        // KernelSU and SUSFS status
 
         val statusRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
         }
 
         val kCard = card()
-
-        kCard.addView(
-            text("KernelSU Next", 14f, Color.WHITE, true)
-        )
-
-        kCard.addView(
-            text("مدير الروت", 11f, muted)
-        )
-
-        val kStatus = text(
-            "مرتبط عند الفتح",
-            14f,
-            green,
-            true
-        )
-
-        kCard.addView(kStatus)
+        kCard.addView(text("KernelSU Next", 14f, Color.WHITE, true))
+        kCard.addView(text("مدير الروت", 11f, muted))
+        kCard.addView(text("مرتبط عند الفتح", 14f, green, true))
 
         val sCard = card()
+        sCard.addView(text("SUSFS", 14f, Color.WHITE, true))
+        sCard.addView(text("حالة الدعم", 11f, muted))
 
-        sCard.addView(
-            text("SUSFS", 14f, Color.WHITE, true)
-        )
-
-        sCard.addView(
-            text("حالة الدعم", 11f, muted)
-        )
-
-        susValue = text(
-            "جارٍ الفحص…",
-            14f,
-            Color.WHITE,
-            true
-        )
-
+        susValue = text("جارٍ الفحص...", 14f, Color.WHITE, true)
         sCard.addView(susValue)
 
         statusRow.addView(
@@ -166,8 +125,6 @@ class MainActivity : Activity() {
         content.addView(statusRow)
         gap(12)
 
-        // Modules
-
         val modulesCard = card()
 
         val titleRow = LinearLayout(this).apply {
@@ -183,9 +140,7 @@ class MainActivity : Activity() {
         val reload = Button(this).apply {
             text = "تحديث"
             isAllCaps = false
-            setOnClickListener {
-                refreshData()
-            }
+            setOnClickListener { refreshData() }
         }
 
         titleRow.addView(reload)
@@ -199,85 +154,40 @@ class MainActivity : Activity() {
         content.addView(modulesCard)
         gap(12)
 
-        // Device information
-
         val info = card()
 
-        info.addView(
-            text("معلومات الجهاز والنواة", 16f, Color.WHITE, true)
-        )
+        info.addView(text("معلومات الجهاز والنواة", 16f, Color.WHITE, true))
 
-        deviceValue = infoLine(
-            info,
-            "الجهاز",
-            "جارٍ القراءة…"
-        )
-
-        androidValue = infoLine(
-            info,
-            "إصدار Android",
-            "جارٍ القراءة…"
-        )
-
-        kernelValue = infoLine(
-            info,
-            "النواة",
-            "جارٍ القراءة…"
-        )
+        deviceValue = infoLine(info, "الجهاز", "جارٍ القراءة...")
+        androidValue = infoLine(info, "إصدار Android", "جارٍ القراءة...")
+        kernelValue = infoLine(info, "النواة", "جارٍ القراءة...")
 
         content.addView(info)
         gap(18)
 
-        // Open KernelSU manager
-
         val open = Button(this).apply {
-
             text = "فتح مدير KernelSU الأصلي"
-
             isAllCaps = false
             textSize = 16f
             setTextColor(Color.WHITE)
-
-            background = rounded(
-                0xFF0877C9.toInt(),
-                18
-            )
-
-            setPadding(
-                dp(12),
-                dp(14),
-                dp(12),
-                dp(14)
-            )
-
-            setOnClickListener {
-                openManager()
-            }
+            background = rounded(0xFF0877C9.toInt(), 18)
+            setPadding(dp(12), dp(14), dp(12), dp(14))
+            setOnClickListener { openManager() }
         }
 
-        content.addView(
-            open,
-            LinearLayout.LayoutParams(-1, -2)
-        )
+        content.addView(open, LinearLayout.LayoutParams(-1, -2))
 
-        val foot = text(
-            "iAbusarhDroid • Realme Note 50",
-            10f,
-            muted
-        )
-
+        val foot = text("iAbusarhDroid • Realme Note 50", 10f, muted)
         foot.gravity = Gravity.CENTER
 
         content.addView(foot)
         gap(8)
     }
 
-    // Refresh device and root information
-
     private fun refreshData() {
 
-        rootValue.text = "جارٍ الفحص…"
-        susValue.text = "جارٍ الفحص…"
+        rootValue.text = "جارٍ الفحص..."
+        susValue.text = "جارٍ الفحص..."
 
         thread {
 
@@ -289,27 +199,25 @@ class MainActivity : Activity() {
             )
 
             val dev =
-                runCmd("getprop ro.product.manufacturer") +
-                " " +
+                runCmd("getprop ro.product.manufacturer") + " " +
                 runCmd("getprop ro.product.model")
 
-            val android = runCmd(
-                "getprop ro.build.version.release"
-            )
-
+            val android = runCmd("getprop ro.build.version.release")
             val kernel = runCmd("uname -r")
 
             val modules = if (isRoot) {
 
                 runSu(
-                    "for d in /data/adb/modules/*; do " +
-                    "[ -d \"\$d\" ] || continue; " +
-                    "n=\$(cat \"\$d/module.prop\" 2>/dev/null | sed -n 's/^name=//p' | head -n 1); " +
-                    "[ -n \"\$n\" ] || n=\$(basename \"\$d\"); " +
-                    "if [ -f \"\$d/disable\" ]; then " +
-                    "echo OFF:\$n; " +
-                    "else echo ON:\$n; fi; " +
-                    "done"
+                    """for d in /data/adb/modules/*; do
+                    [ -d "\$d" ] || continue
+                    n=\$(cat "\$d/module.prop" 2>/dev/null | sed -n 's/^name=//p' | head -n 1)
+                    [ -n "\$n" ] || n=\$(basename "\$d")
+                    if [ -f "\$d/disable" ]; then
+                        echo OFF:\$n
+                    else
+                        echo ON:\$n
+                    fi
+                    done"""
                 )
 
             } else {
@@ -319,52 +227,35 @@ class MainActivity : Activity() {
             runOnUiThread {
 
                 rootValue.text =
-                    if (isRoot) {
-                        "ACTIVE · الروت متاح"
-                    } else {
-                        "غير متاح أو لم يُمنح الإذن"
-                    }
+                    if (isRoot) "ACTIVE · الروت متاح"
+                    else "غير متاح أو لم يُمنح الإذن"
 
                 rootValue.setTextColor(
                     if (isRoot) green else Color.YELLOW
                 )
 
                 susValue.text =
-                    if (sus.contains("FOUND:")) {
+                    if (sus.contains("FOUND:"))
                         "موجود (يلزم تأكيد التحميل)"
-                    } else {
+                    else
                         "لم يُكتشف مسار SUSFS"
-                    }
 
-                deviceValue.text =
-                    dev.trim().ifBlank { "غير معروف" }
-
-                androidValue.text =
-                    android.ifBlank { "غير معروف" }
-
-                kernelValue.text =
-                    kernel.ifBlank { "غير متاح" }
+                deviceValue.text = dev.trim().ifBlank { "غير معروف" }
+                androidValue.text = android.ifBlank { "غير معروف" }
+                kernelValue.text = kernel.ifBlank { "غير متاح" }
 
                 modulesBox.removeAllViews()
 
                 if (!isRoot) {
 
                     modulesBox.addView(
-                        text(
-                            "امنح التطبيق صلاحية الروت ثم اضغط تحديث.",
-                            12f,
-                            muted
-                        )
+                        text("امنح التطبيق صلاحية الروت ثم اضغط تحديث.", 12f, muted)
                     )
 
                 } else if (modules.isBlank()) {
 
                     modulesBox.addView(
-                        text(
-                            "لم يتم العثور على وحدات أو تعذر قراءتها.",
-                            12f,
-                            muted
-                        )
+                        text("لم يتم العثور على وحدات أو تعذر قراءتها.", 12f, muted)
                     )
 
                 } else {
@@ -379,8 +270,6 @@ class MainActivity : Activity() {
         }
     }
 
-    // Module item
-
     private fun addModuleRow(line: String) {
 
         val enabled = line.startsWith("ON:")
@@ -392,12 +281,7 @@ class MainActivity : Activity() {
             setPadding(0, dp(7), 0, dp(7))
         }
 
-        val label = text(
-            name,
-            13f,
-            Color.WHITE,
-            true
-        )
+        val label = text(name, 13f, Color.WHITE, true)
 
         row.addView(
             label,
@@ -420,15 +304,11 @@ class MainActivity : Activity() {
 
             setOnClickListener {
 
-                val path =
-                    "/data/adb/modules/" + shellQuote(name)
+                val path = "/data/adb/modules/" + shellQuote(name)
 
                 val cmd =
-                    if (enabled) {
-                        "touch $path/disable"
-                    } else {
-                        "rm -f $path/disable"
-                    }
+                    if (enabled) "touch $path/disable"
+                    else "rm -f $path/disable"
 
                 thread {
 
@@ -438,11 +318,10 @@ class MainActivity : Activity() {
 
                         Toast.makeText(
                             this@MainActivity,
-                            if (result.contains("uid=0") || result.isBlank()) {
+                            if (result.contains("uid=0") || result.isBlank())
                                 "تم إرسال الأمر؛ حدّث القائمة"
-                            } else {
-                                "تعذر تنفيذ العملية"
-                            },
+                            else
+                                "تعذر تنفيذ العملية",
                             Toast.LENGTH_SHORT
                         ).show()
 
@@ -465,67 +344,51 @@ class MainActivity : Activity() {
         )
     }
 
-    // Open KernelSU manager
-
     private fun openManager() {
 
-        val intent =
-            packageManager.getLaunchIntentForPackage(
-                managerPackage
-            )
+        val intent = packageManager.getLaunchIntentForPackage(managerPackage)
 
         if (intent != null) {
-
             startActivity(intent)
-
         } else {
-
             Toast.makeText(
                 this,
-                "لم يتم العثور على مدير KernelSU. قد يختلف معرّف الحزمة في نسختك.",
+                "لم يتم العثور على مدير KernelSU. تحقق من معرّف الحزمة.",
                 Toast.LENGTH_LONG
             ).show()
         }
     }
 
-    // Execute root command
-
-    private fun runSu(command: String): String = try {
-
-        runCmd(
-            "su -c ${shellQuote(command)}"
-        )
-
-    } catch (_: Exception) {
-        ""
+    private fun runSu(command: String): String {
+        return try {
+            runCmd("su -c ${shellQuote(command)}")
+        } catch (_: Exception) {
+            ""
+        }
     }
 
-    // Execute shell command
+    private fun runCmd(command: String): String {
+        return try {
 
-    private fun runCmd(command: String): String = try {
+            val process = Runtime.getRuntime().exec(
+                arrayOf("sh", "-c", command)
+            )
 
-        val p = Runtime.getRuntime().exec(
-            arrayOf("sh", "-c", command)
-        )
+            val output = BufferedReader(
+                InputStreamReader(process.inputStream)
+            ).readText()
 
-        val out = BufferedReader(
-            InputStreamReader(p.inputStream)
-        ).readText()
+            process.waitFor()
+            output.trim()
 
-        p.waitFor()
-
-        out.trim()
-
-    } catch (_: Exception) {
-        ""
+        } catch (_: Exception) {
+            ""
+        }
     }
 
-    // Escape shell arguments
-
-    private fun shellQuote(s: String): String =
-        "'" + s.replace("'", "'\\''") + "'"
-
-    // Information row
+    private fun shellQuote(s: String): String {
+        return "'" + s.replace("'", "'\\''") + "'"
+    }
 
     private fun infoLine(
         parent: LinearLayout,
@@ -544,12 +407,7 @@ class MainActivity : Activity() {
             LinearLayout.LayoutParams(0, -2, 1f)
         )
 
-        val value = text(
-            initial,
-            12f,
-            Color.WHITE,
-            true
-        )
+        val value = text(initial, 12f, Color.WHITE, true)
 
         row.addView(value)
         parent.addView(row)
@@ -557,33 +415,22 @@ class MainActivity : Activity() {
         return value
     }
 
-    // Card design
-
-    private fun card() =
-        LinearLayout(this).apply {
-
+    private fun card(): LinearLayout {
+        return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-
-            setPadding(
-                dp(15),
-                dp(14),
-                dp(15),
-                dp(14)
-            )
-
+            setPadding(dp(15), dp(14), dp(15), dp(14))
             background = rounded(panel, 18)
         }
-
-    // Text helper
+    }
 
     private fun text(
         s: String,
         size: Float,
         color: Int,
         bold: Boolean = false
-    ) =
-        TextView(this).apply {
+    ): TextView {
 
+        return TextView(this).apply {
             text = s
             textSize = size
             setTextColor(color)
@@ -592,38 +439,25 @@ class MainActivity : Activity() {
                 typeface = Typeface.DEFAULT_BOLD
             }
 
-            setPadding(
-                0,
-                dp(3),
-                0,
-                dp(3)
-            )
+            setPadding(0, dp(3), 0, dp(3))
         }
-
-    // Spacing
+    }
 
     private fun gap(h: Int) {
-
         content.addView(
             View(this),
             LinearLayout.LayoutParams(1, dp(h))
         )
     }
 
-    // Rounded background
-
-    private fun rounded(
-        color: Int,
-        radius: Int
-    ) =
-        GradientDrawable().apply {
-
+    private fun rounded(color: Int, radius: Int): GradientDrawable {
+        return GradientDrawable().apply {
             setColor(color)
             cornerRadius = dp(radius).toFloat()
         }
+    }
 
-    // Convert dp to pixels
-
-    private fun dp(v: Int): Int =
-        (v * resources.displayMetrics.density).toInt()
+    private fun dp(v: Int): Int {
+        return (v * resources.displayMetrics.density).toInt()
+    }
 }
